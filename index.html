@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bruk — Building AI from a phone</title>
+<meta name="description" content="Bruk’s personal portfolio: a dark, mobile-first page with 3D glass shards, an about section and project cards, featuring Cypher, an Android assistant app.">
+<style>
+:root{--bg:#07080a;--ink:#eceef0;--mute:#9aa0a8;--a:#3dffa8;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink)}
+html{scroll-behavior:smooth}
+body{font:16px/1.6 system-ui,sans-serif;overflow-x:hidden}
+section{max-width:760px;margin:auto;padding:80px 22px}
+h1{font-size:clamp(4.6rem,26vw,9rem);line-height:.9;letter-spacing:-.06em}
+h2{font-size:2.2rem;letter-spacing:-.03em;line-height:1.1;margin-bottom:18px}
+p{color:var(--mute)}
+#hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;position:relative;perspective:900px}
+#stage{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
+.s{position:absolute;background:linear-gradient(140deg,#ffffff24,#ffffff05 45%,#3dffa826);clip-path:polygon(12% 0,100% 18%,78% 100%,0 72%);transition:transform .25s ease-out}
+.copy{position:relative;text-shadow:0 2px 20px #000}
+.copy p{font-size:1.15rem;margin:18px 0 28px;max-width:22ch}
+.btn{display:inline-block;background:var(--a);color:#03140c;font-weight:700;text-decoration:none;padding:15px 28px;border-radius:40px;box-shadow:0 0 32px #3dffa866}
+.btn:active{transform:scale(.96)}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));perspective:900px}
+.card{border:1px solid #ffffff1c;border-radius:22px;padding:24px;background:linear-gradient(160deg,#15181d,#0b0d10);transition:transform .2s;transform-style:preserve-3d}
+.card h3{font-size:1.5rem;margin:8px 0;transform:translateZ(28px)}
+.main{grid-column:1/-1;border-color:#3dffa855}
+.empty{border-style:dashed;min-height:150px}
+small{color:var(--a);font-weight:600}
+.orb{width:76px;height:76px;border-radius:50%;margin-bottom:16px;background:radial-gradient(circle at 32% 28%,#fff,var(--a) 22%,#06412a 70%,#021a10);box-shadow:0 0 40px #3dffa855;transform:translateZ(40px);animation:b 3s ease-in-out infinite}
+@keyframes b{50%{scale:1.08}}
+ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-top:16px}
+li{font-size:.85rem;border:1px solid #ffffff22;border-radius:20px;padding:4px 12px}
+footer{text-align:center;color:var(--mute);padding:30px 20px 120px;font-size:.9rem}
+nav{position:fixed;z-index:5;bottom:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:50%;translate:-50%;width:min(330px,92vw);display:flex;padding:6px;border-radius:40px;background:#14171ccc;border:1px solid #ffffff1c;backdrop-filter:blur(14px)}
+nav a{flex:1;position:relative;text-align:center;padding:10px 0;color:var(--mute);text-decoration:none;font-size:.9rem;font-weight:600;transition:color .3s}
+nav a.on{color:#03140c}
+#pill{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/3);border-radius:40px;background:var(--a);transition:translate .45s cubic-bezier(.34,1.56,.64,1)}
+#intro{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:var(--bg);animation:out .5s .8s forwards;pointer-events:none}
+#intro b{font-size:5rem;color:var(--a);text-shadow:0 0 40px var(--a);animation:in .8s both}
+@keyframes in{from{opacity:0;transform:rotateY(-180deg) scale(.4)}}
+@keyframes out{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}#intro{display:none}}
+</style>
+</head>
+<body>
+<div id="intro" aria-hidden="true"><b>B</b></div>
+
+<main>
+<section id="hero">
+  <div id="stage" aria-hidden="true">
+    <i class="s" style="width:46%;height:25%;right:-6%;top:6%" data-z="40"></i>
+    <i class="s" style="width:30%;height:17%;left:4%;top:11%" data-z="-80"></i>
+    <i class="s" style="width:62%;height:30%;right:2%;bottom:8%" data-z="-30"></i>
+    <i class="s" style="width:24%;height:15%;left:-5%;bottom:15%" data-z="90"></i>
+  </div>
+  <div class="copy">
+    <h1>Bruk</h1>
+    <p>Student. Garage worker. Building AI apps from my phone.</p>
+    <a class="btn" href="#projects">See my projects</a>
+  </div>
+</section>
+
+<section id="about">
+  <h2>No computer.<br>Still building.</h2>
+  <p>Hi, I’m Bruk, from Ethiopia. I split my time between school and working at a garage, and in the hours left over I’m learning AI and building apps. My whole workshop is a phone. I learn by trying things, breaking them and trying again.</p>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="grid">
+    <article class="card main">
+      <div class="orb" aria-hidden="true"></div>
+      <small>In progress</small>
+      <h3>Cypher</h3>
+      <p>My own JARVIS-style assistant for Android. The goal: talk to my phone and have it get things done.</p>
+      <ul aria-label="Planned features"><li>Planned: voice control</li><li>Offline basics</li><li>English + Amharic</li></ul>
+    </article>
+    <article class="card empty"><small>Coming soon</small><h3>Project 02</h3><p>Something new goes here.</p></article>
+    <article class="card empty"><small>Coming soon</small><h3>Project 03</h3><p>Still an idea. Not for long.</p></article>
+  </div>
+</section>
+</main>
+<footer>Made by Bruk · Ethiopia</footer>
+
+<nav aria-label="Sections"><span id="pill"></span><a href="#hero" class="on">Home</a><a href="#about">About</a><a href="#projects">Projects</a></nav>
+
+<script>
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const shards = document.querySelectorAll('.s');
+let x = 0, y = 0;
+
+// Glass shards tilt with your finger and fly apart as you scroll
+function draw(){
+  if (still) x = y = 0;
+  const p = still ? 0 : Math.min(scrollY / innerHeight, 1);
+  shards.forEach((s, i) => {
+    const d = i % 2 ? -1 : 1, z = +s.dataset.z;
+    s.style.transform = `translate3d(${d*p*160 + x*z/4}px,${(i<2?-1:1)*p*90 + y*z/4}px,${z + p*140}px) rotateX(${-y*18 + p*40*d}deg) rotateY(${x*24 + d*14}deg)`;
+  });
+}
+addEventListener('scroll', draw, {passive:true});
+addEventListener('pointermove', e => { x = e.clientX/innerWidth - .5; y = e.clientY/innerHeight - .5; draw(); });
+draw();
+
+// Cards tilt in 3D under your finger
+if (!still) document.querySelectorAll('.card').forEach(c => {
+  c.onpointermove = e => {
+    const r = c.getBoundingClientRect();
+    c.style.transform = `rotateY(${((e.clientX-r.left)/r.width-.5)*10}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*10}deg)`;
+  };
+  c.onpointerleave = c.onpointercancel = c.onpointerup = () => c.style.transform = '';
+});
+
+// Sliding pill follows the section on screen
+const links = document.querySelectorAll('nav a'), pill = document.getElementById('pill');
+const seen = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  links.forEach((a, i) => {
+    const on = a.hash === '#' + e.target.id;
+    a.classList.toggle('on', on);
+    if (on) pill.style.translate = i*100 + '% 0';
+  });
+}), {rootMargin:'-45% 0px -45% 0px'});
+document.querySelectorAll('section').forEach(s => seen.observe(s));
+</script>
+</body>
+</html>
